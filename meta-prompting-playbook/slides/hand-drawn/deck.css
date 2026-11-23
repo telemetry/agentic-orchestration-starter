@@ -1,0 +1,123 @@
+body { font-family: 'Libre Franklin', Arial, sans-serif; color: #171A1C; }
+
+section { padding: 128px; background: #F2F3F0; color: #171A1C; display: flex; flex-direction: column; }
+
+/* Type: 112 / 72 / 36 / 28 / 24 */
+.display { font-size: 112px; font-weight: 700; line-height: 1.04; letter-spacing: -3px; color: #171A1C; }
+.title { font-size: 72px; font-weight: 700; line-height: 1.06; letter-spacing: -1.5px; color: #171A1C; }
+.say { font-size: 36px; font-weight: 400; line-height: 1.35; margin-top: 28px; color: #5A605E; }
+
+/* Step layout: words left, drawing right */
+.body { display: flex; flex-direction: row; align-items: flex-start; gap: 96px; }
+.copy { flex: 1; display: flex; flex-direction: column; }
+.art { width: 720px; height: 620px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 40px; }
+.art.wide { width: 900px; gap: 36px; }
+
+/* Hand-drawn icons */
+.draw { width: 420px; height: 420px; }
+.member .draw { width: 260px; height: 260px; }
+
+/* The route: one line, eight stops. Rings are people, dots are the agent. */
+.route { position: absolute; left: 128px; top: 872px; width: 1664px; height: 80px; }
+.rail { position: absolute; left: 104px; top: 10px; width: 1456px; height: 4px; background: #171A1C; }
+.dot { position: absolute; top: 0; width: 24px; height: 24px; box-sizing: border-box; border-radius: 12px; background: #171A1C; }
+.dot.people { background: #F2F3F0; border: 4px solid #C9261C; }
+.dot.on { width: 44px; height: 44px; border-radius: 22px; transform: translate(-10px, -10px); }
+.dot.people.on { background: #C9261C; }
+.s1 { left: 92px; }
+.s2 { left: 300px; }
+.s3 { left: 508px; }
+.s4 { left: 716px; }
+.s5 { left: 924px; }
+.s6 { left: 1132px; }
+.s7 { left: 1340px; }
+.s8 { left: 1548px; }
+.stn { position: absolute; top: 48px; width: 200px; text-align: center; font-size: 24px; font-weight: 400; color: #5A605E; }
+.stn.on { font-weight: 700; color: #171A1C; }
+.l1 { left: 4px; }
+.l2 { left: 212px; }
+.l3 { left: 420px; }
+.l4 { left: 628px; }
+.l5 { left: 836px; }
+.l6 { left: 1044px; }
+.l7 { left: 1252px; }
+.l8 { left: 1460px; }
+.route.mid { top: 560px; }
+
+/* Team */
+.team { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 48px; margin-top: 40px; }
+.member { display: flex; flex-direction: column; align-items: flex-start; }
+.member .stage { width: 100%; height: 460px; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; }
+.member .role { font-size: 36px; font-weight: 700; line-height: 1.2; margin-top: 24px; color: #171A1C; }
+.member .brings { font-size: 28px; line-height: 1.35; margin-top: 8px; color: #5A605E; }
+
+/* Drawing: a page (spec, plan) */
+.doc { width: 300px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 4px; padding: 28px; display: flex; flex-direction: column; gap: 24px; }
+.doc .doc-name { font-size: 24px; font-weight: 700; color: #171A1C; }
+.bar { height: 4px; background: #B9BDB8; }
+.bar.w90 { width: 90%; }
+.bar.w70 { width: 70%; }
+.bar.grow { flex: 1; }
+.docrow { display: flex; flex-direction: row; align-items: center; gap: 16px; }
+.tickbox { width: 22px; height: 22px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 2px; }
+.stepnum { font-size: 24px; font-weight: 700; color: #171A1C; }
+
+/* Drawing: a phone (design) */
+.phone { width: 230px; height: 440px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 36px; padding: 40px 20px; display: flex; flex-direction: column; gap: 14px; }
+.phone .ph-head { width: 50%; height: 4px; background: #171A1C; }
+.phone .ph-row { height: 60px; box-sizing: border-box; border: 3px solid #B9BDB8; border-radius: 8px; }
+.phone .ph-row.first { border: 3px solid #171A1C; }
+
+/* Drawing: two platforms, drawn the same size */
+.pair { display: flex; flex-direction: row; align-items: flex-start; gap: 24px; }
+.device { width: 170px; height: 340px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 28px; padding: 32px 18px; display: flex; flex-direction: column; gap: 16px; }
+.device .dev-name { font-size: 24px; font-weight: 700; color: #171A1C; }
+.codeline { height: 4px; background: #171A1C; }
+.codeline.c80 { width: 80%; }
+.codeline.c60 { width: 60%; margin-left: 16px; }
+.codeline.c45 { width: 45%; margin-left: 16px; }
+.codeline.c30 { width: 30%; }
+.platform { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.platform .plat-name { font-size: 24px; font-weight: 700; color: #171A1C; }
+.term.half { width: 340px; }
+.term.half .term-body { padding: 20px 20px 28px; }
+.term.half .line { font-size: 24px; }
+.term .term-name { font-size: 24px; font-weight: 700; margin-left: 8px; color: #171A1C; }
+
+/* Drawing: solution on a page */
+.sol { width: 300px; display: flex; flex-direction: column; align-items: center; }
+.sol .sol-box { width: 100%; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 4px; padding: 16px 0; font-size: 24px; font-weight: 600; text-align: center; color: #171A1C; }
+.sol .sol-box.key { background: #171A1C; color: #F2F3F0; }
+.sol .sol-link { width: 3px; height: 32px; background: #171A1C; }
+
+/* Drawing: a terminal */
+.term { width: 600px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 8px; display: flex; flex-direction: column; }
+.term.small { width: 372px; }
+.term .term-top { height: 44px; box-sizing: border-box; border-bottom: 3px solid #171A1C; padding: 0 18px; display: flex; flex-direction: row; align-items: center; gap: 10px; }
+.term .knob { width: 14px; height: 14px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 7px; }
+.term .term-body { padding: 24px 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+.term.small .term-body { padding: 20px 20px 28px; }
+.term .line { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.3; color: #171A1C; }
+.term.small .line { font-size: 24px; }
+.term .line.quiet { color: #5A605E; }
+
+/* Drawing: a short list of checks */
+.checks { width: 620px; display: flex; flex-direction: column; gap: 44px; }
+.check { display: flex; flex-direction: row; align-items: flex-start; gap: 28px; }
+.check .ico { width: 44px; height: 44px; color: #171A1C; }
+.check.people .ico { color: #C9261C; }
+.check .words { display: flex; flex-direction: column; }
+.check .q { font-size: 36px; font-weight: 600; line-height: 1.2; color: #171A1C; }
+.check .kind { font-size: 24px; line-height: 1.35; margin-top: 6px; color: #5A605E; }
+
+/* Drawing: a mark beside something (approved, released) */
+.mark { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.mark .ico { width: 96px; height: 96px; color: #C9261C; }
+.mark .mark-word { font-size: 28px; font-weight: 700; color: #C9261C; }
+
+/* Drawing: every screen, every night */
+.night { width: 600px; display: flex; flex-direction: column; gap: 28px; }
+.screens { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; gap: 20px; }
+.scr { height: 140px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 12px; }
+.scr.bad { background: #171A1C; }
+.night .cap { font-size: 28px; line-height: 1.35; color: #5A605E; }

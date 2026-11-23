@@ -18,6 +18,7 @@ You write a short brief. The agent interviews you and writes the detailed build 
 | Know what must be enforced | [docs/06-guardrails.md](docs/06-guardrails.md) |
 | Roll this out to a team | [docs/07-rollout.md](docs/07-rollout.md) |
 | Check where the advice comes from | [docs/sources.md](docs/sources.md) |
+| Present it to a mixed audience | [slides/hand-drawn/index.html](slides/hand-drawn/index.html) |
 
 ## Use it on a feature
 
@@ -34,7 +35,10 @@ A complete worked example for an iOS accounts page is in [examples/accounts-page
 docs/                    The playbook, one topic per file
 templates/               AGENTS.md, BRIEF.md and the meta prompt instruction
 examples/accounts-page/  A filled-in brief and the build prompt it produces
+slides/hand-drawn/       The 11-slide deck: index.html to view, slides/ and deck.css as source
 ```
+
+To view the deck, download `slides/hand-drawn/index.html` and open it in a browser. It needs a network connection the first time to load its two typefaces, and it prints one slide per page.
 
 ## Status
 
