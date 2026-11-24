@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The agentic workflow, hand-drawn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+* { margin: 0 }
+html { background: #1b1d1f }
+body { font: 32px/1.2 sans-serif; width: 1920px; transform-origin: 0 0 }
+body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: relative; isolation: isolate; margin-bottom: 24px }
+aside { display: none !important }
+h1 { font-size: 96px; font-weight: 600 }
+h2 { font-size: 64px; font-weight: 600 }
+p, h1, h2 { overflow-wrap: break-word }
+x-icon { display: block }
+@media print { html { background: none } body > section { margin: 0; break-after: page } @page { size: 1920px 1080px; margin: 0 } }
+</style>
+<style>
+body { font-family: 'Libre Franklin', Arial, sans-serif; color: #171A1C; }
+
+section { padding: 128px; background: #F2F3F0; color: #171A1C; display: flex; flex-direction: column; }
+
+/* Type: 112 / 72 / 36 / 28 / 24 */
+.display { font-size: 112px; font-weight: 700; line-height: 1.04; letter-spacing: -3px; color: #171A1C; }
+.title { font-size: 72px; font-weight: 700; line-height: 1.06; letter-spacing: -1.5px; color: #171A1C; }
+.say { font-size: 36px; font-weight: 400; line-height: 1.35; margin-top: 28px; color: #5A605E; }
+
+/* Step layout: words left, drawing right */
+.body { display: flex; flex-direction: row; align-items: flex-start; gap: 96px; }
+.copy { flex: 1; display: flex; flex-direction: column; }
+.art { width: 720px; height: 620px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 40px; }
+.art.wide { width: 900px; gap: 36px; }
+
+/* Hand-drawn icons */
+.draw { width: 420px; height: 420px; }
+.member .draw { width: 260px; height: 260px; }
+
+/* The route: one line, eight stops. Rings are people, dots are the agent. */
+.route { position: absolute; left: 128px; top: 872px; width: 1664px; height: 80px; }
+.rail { position: absolute; left: 104px; top: 10px; width: 1456px; height: 4px; background: #171A1C; }
+.dot { position: absolute; top: 0; width: 24px; height: 24px; box-sizing: border-box; border-radius: 12px; background: #171A1C; }
+.dot.people { background: #F2F3F0; border: 4px solid #C9261C; }
+.dot.on { width: 44px; height: 44px; border-radius: 22px; transform: translate(-10px, -10px); }
+.dot.people.on { background: #C9261C; }
+.s1 { left: 92px; }
+.s2 { left: 300px; }
+.s3 { left: 508px; }
+.s4 { left: 716px; }
+.s5 { left: 924px; }
+.s6 { left: 1132px; }
+.s7 { left: 1340px; }
+.s8 { left: 1548px; }
+.stn { position: absolute; top: 48px; width: 200px; text-align: center; font-size: 24px; font-weight: 400; color: #5A605E; }
+.stn.on { font-weight: 700; color: #171A1C; }
+.l1 { left: 4px; }
+.l2 { left: 212px; }
+.l3 { left: 420px; }
+.l4 { left: 628px; }
+.l5 { left: 836px; }
+.l6 { left: 1044px; }
+.l7 { left: 1252px; }
+.l8 { left: 1460px; }
+.route.mid { top: 560px; }
+
+/* Team */
+.team { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 48px; margin-top: 40px; }
+.member { display: flex; flex-direction: column; align-items: flex-start; }
+.member .stage { width: 100%; height: 460px; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; }
+.member .role { font-size: 36px; font-weight: 700; line-height: 1.2; margin-top: 24px; color: #171A1C; }
+.member .brings { font-size: 28px; line-height: 1.35; margin-top: 8px; color: #5A605E; }
+
+/* Drawing: a page (spec, plan) */
+.doc { width: 300px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 4px; padding: 28px; display: flex; flex-direction: column; gap: 24px; }
+.doc .doc-name { font-size: 24px; font-weight: 700; color: #171A1C; }
+.bar { height: 4px; background: #B9BDB8; }
+.bar.w90 { width: 90%; }
+.bar.w70 { width: 70%; }
+.bar.grow { flex: 1; }
+.docrow { display: flex; flex-direction: row; align-items: center; gap: 16px; }
+.tickbox { width: 22px; height: 22px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 2px; }
+.stepnum { font-size: 24px; font-weight: 700; color: #171A1C; }
+
+/* Drawing: a phone (design) */
+.phone { width: 230px; height: 440px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 36px; padding: 40px 20px; display: flex; flex-direction: column; gap: 14px; }
+.phone .ph-head { width: 50%; height: 4px; background: #171A1C; }
+.phone .ph-row { height: 60px; box-sizing: border-box; border: 3px solid #B9BDB8; border-radius: 8px; }
+.phone .ph-row.first { border: 3px solid #171A1C; }
+
+/* Drawing: two platforms, drawn the same size */
+.pair { display: flex; flex-direction: row; align-items: flex-start; gap: 24px; }
+.device { width: 170px; height: 340px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 28px; padding: 32px 18px; display: flex; flex-direction: column; gap: 16px; }
+.device .dev-name { font-size: 24px; font-weight: 700; color: #171A1C; }
+.codeline { height: 4px; background: #171A1C; }
+.codeline.c80 { width: 80%; }
+.codeline.c60 { width: 60%; margin-left: 16px; }
+.codeline.c45 { width: 45%; margin-left: 16px; }
+.codeline.c30 { width: 30%; }
+.platform { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.platform .plat-name { font-size: 24px; font-weight: 700; color: #171A1C; }
+.term.half { width: 340px; }
+.term.half .term-body { padding: 20px 20px 28px; }
+.term.half .line { font-size: 24px; }
+.term .term-name { font-size: 24px; font-weight: 700; margin-left: 8px; color: #171A1C; }
+
+/* Drawing: solution on a page */
+.sol { width: 300px; display: flex; flex-direction: column; align-items: center; }
+.sol .sol-box { width: 100%; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 4px; padding: 16px 0; font-size: 24px; font-weight: 600; text-align: center; color: #171A1C; }
+.sol .sol-box.key { background: #171A1C; color: #F2F3F0; }
+.sol .sol-link { width: 3px; height: 32px; background: #171A1C; }
+
+/* Drawing: a terminal */
+.term { width: 600px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 8px; display: flex; flex-direction: column; }
+.term.small { width: 372px; }
+.term .term-top { height: 44px; box-sizing: border-box; border-bottom: 3px solid #171A1C; padding: 0 18px; display: flex; flex-direction: row; align-items: center; gap: 10px; }
+.term .knob { width: 14px; height: 14px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 7px; }
+.term .term-body { padding: 24px 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+.term.small .term-body { padding: 20px 20px 28px; }
+.term .line { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.3; color: #171A1C; }
+.term.small .line { font-size: 24px; }
+.term .line.quiet { color: #5A605E; }
+
+/* Drawing: a short list of checks */
+.checks { width: 620px; display: flex; flex-direction: column; gap: 44px; }
+.check { display: flex; flex-direction: row; align-items: flex-start; gap: 28px; }
+.check .ico { width: 44px; height: 44px; color: #171A1C; }
+.check.people .ico { color: #C9261C; }
+.check .words { display: flex; flex-direction: column; }
+.check .q { font-size: 36px; font-weight: 600; line-height: 1.2; color: #171A1C; }
+.check .kind { font-size: 24px; line-height: 1.35; margin-top: 6px; color: #5A605E; }
+
+/* Drawing: a mark beside something (approved, released) */
+.mark { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.mark .ico { width: 96px; height: 96px; color: #C9261C; }
+.mark .mark-word { font-size: 28px; font-weight: 700; color: #C9261C; }
+
+/* Drawing: every screen, every night */
+.night { width: 600px; display: flex; flex-direction: column; gap: 28px; }
+.screens { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; gap: 20px; }
+.scr { height: 140px; box-sizing: border-box; border: 3px solid #171A1C; border-radius: 12px; }
+.scr.bad { background: #171A1C; }
+.night .cap { font-size: 28px; line-height: 1.35; color: #5A605E; }
+
+</style>
+</head>
+<body>
+<section id="cover" data-transition="fade">
+<h1 class="display">We write the what.<br>The agent writes the how.</h1>
+<p class="say">Eight steps from an idea to a release.</p>
+<div class="route"><div class="rail"></div><div class="dot s1 people"></div><div class="dot s2"></div><div class="dot s3 people"></div><div class="dot s4"></div><div class="dot s5"></div><div class="dot s6 people"></div><div class="dot s7"></div><div class="dot s8 people"></div><p class="stn l1">Brief</p><p class="stn l2">Plan</p><p class="stn l3">Approve</p><p class="stn l4">Build</p><p class="stn l5">Test</p><p class="stn l6">Review</p><p class="stn l7">Nightly</p><p class="stn l8">Release</p></div>
+<aside>Open with the one line. The line along the bottom is the whole workflow: eight stops. Red rings are where people act. Black dots are where the agent works. We will follow one real screen, the accounts page, along it.</aside>
+</section>
+
+<section id="team" data-transition="fade">
+<h2 class="title">Everyone brings one thing</h2>
+<div class="team">
+<div class="member">
+<div class="stage"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="A page of notes"><path d="M64 36 C92 33 126 35 152 33 L183 64 C185 112 182 160 184 207 C142 210 102 206 62 209 C60 150 63 92 64 36 Z"/><path d="M152 33 C153 45 151 54 153 63 C163 62 173 64 183 64"/><path d="M86 96 C106 94 128 97 150 95"/><path d="M86 126 C110 128 134 124 160 127"/><path d="M87 156 C102 154 120 157 136 155"/></svg></div>
+<p class="role">Product</p>
+<p class="brings">The spec: what we want</p>
+</div>
+<div class="member">
+<div class="stage"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="A phone screen"><path d="M80 26 C104 24 140 25 162 26 C175 27 181 34 181 46 C182 96 180 150 181 196 C181 208 175 214 163 214 C138 216 104 215 80 214 C67 214 61 208 61 196 C59 146 61 96 60 46 C60 34 67 27 80 26 Z"/><path d="M106 196 C116 195 128 197 136 196"/><path d="M82 62 C108 60 136 63 160 61 C161 72 159 82 160 92 C134 94 108 91 82 93 C81 82 83 72 82 62 Z"/><path d="M82 116 C104 118 130 114 160 117"/><path d="M82 142 C100 140 120 143 140 141"/></svg></div>
+<p class="role">CX</p>
+<p class="brings">The design: how it looks and feels</p>
+</div>
+<div class="member">
+<div class="stage"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="Three connected boxes: app, API, back end"><path d="M70 26 C104 24 140 27 172 25 C173 38 171 52 172 64 C138 66 104 63 70 65 C69 52 71 40 70 26 Z"/><path d="M121 65 C120 74 122 82 121 90"/><path d="M70 91 C104 89 140 92 172 90 C173 103 171 117 172 129 C138 131 104 128 70 130 C69 117 71 105 70 91 Z" fill="#171A1C"/><path d="M121 130 C120 139 122 147 121 155"/><path d="M70 156 C104 154 140 157 172 155 C173 168 171 182 172 194 C138 196 104 193 70 195 C69 182 71 170 70 156 Z"/></svg></div>
+<p class="role">Solution design</p>
+<p class="brings">The solution on a page: how it connects</p>
+</div>
+<div class="member">
+<div class="stage"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="Two phones side by side, the same size"><g transform="translate(-22 36) scale(0.7)"><path stroke-width="8.5" d="M80 26 C104 24 140 25 162 26 C175 27 181 34 181 46 C182 96 180 150 181 196 C181 208 175 214 163 214 C138 216 104 215 80 214 C67 214 61 208 61 196 C59 146 61 96 60 46 C60 34 67 27 80 26 Z"/><path stroke-width="8.5" d="M84 70 C104 68 124 71 146 69"/><path stroke-width="8.5" d="M96 98 C112 100 130 96 156 99"/><path stroke-width="8.5" d="M96 126 C108 124 122 127 136 125"/><path stroke-width="8.5" d="M84 154 C96 152 106 155 116 153"/></g><g transform="translate(93 36) scale(0.7)"><path stroke-width="8.5" d="M80 26 C104 24 140 25 162 26 C175 27 181 34 181 46 C182 96 180 150 181 196 C181 208 175 214 163 214 C138 216 104 215 80 214 C67 214 61 208 61 196 C59 146 61 96 60 46 C60 34 67 27 80 26 Z"/><path stroke-width="8.5" d="M84 70 C104 68 124 71 146 69"/><path stroke-width="8.5" d="M96 98 C112 100 130 96 156 99"/><path stroke-width="8.5" d="M96 126 C108 124 122 127 136 125"/><path stroke-width="8.5" d="M84 154 C96 152 106 155 116 153"/></g></svg></div>
+<p class="role">Engineering</p>
+<p class="brings">iOS and Android: the two apps, built as equals</p>
+</div>
+</div>
+<aside>Four drawings. The spec is Product’s. The design is CX’s. The solution on a page is the solution designer’s: the APIs and back end the screen talks to. Engineering brings the two apps, iOS and Android, built side by side and treated as equals. The workflow needs all four.</aside>
+</section>
+
+<section id="brief" data-transition="fade">
+<div class="body">
+<div class="copy"><h2 class="title">We write the brief</h2><p class="say">What we want, how it looks, how it connects, and how we’ll know it’s done.</p></div>
+<div class="art"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="A pencil writing on a page"><path d="M50 36 C78 33 112 35 138 33 L169 64 C171 112 168 160 170 207 C128 210 88 206 48 209 C46 150 49 92 50 36 Z"/><path d="M138 33 C139 45 137 54 139 63 C149 62 159 64 169 64"/><path d="M72 96 C92 94 114 97 136 95"/><path d="M72 126 C96 128 116 124 140 127"/><path d="M73 156 C88 154 100 157 112 155"/><path d="M146 186 C164 164 186 140 206 118 L224 134 C206 156 184 180 164 202 Z" fill="#F2F3F0"/><path d="M146 186 C143 196 140 204 137 214 C146 210 155 206 164 202"/></svg></div>
+</div>
+<div class="route"><div class="rail"></div><div class="dot s1 people on"></div><div class="dot s2"></div><div class="dot s3 people"></div><div class="dot s4"></div><div class="dot s5"></div><div class="dot s6 people"></div><div class="dot s7"></div><div class="dot s8 people"></div><p class="stn l1 on">Brief</p><p class="stn l2">Plan</p><p class="stn l3">Approve</p><p class="stn l4">Build</p><p class="stn l5">Test</p><p class="stn l6">Review</p><p class="stn l7">Nightly</p><p class="stn l8">Release</p></div>
+<aside>Product, CX, Solution design and Engineering write this together. The spec, the design and the solution on a page make up the brief. It says what, never how.</aside>
+</section>
+
+<section id="meta" data-transition="fade">
+<div class="body">
+<div class="copy"><h2 class="title">The agent writes the plan</h2><p class="say">It asks us questions, then lists the steps it will take.</p></div>
+<div class="art"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="A dotted route from a start point to a flag"><circle cx="46" cy="194" r="10" fill="#171A1C" stroke="none"/><path d="M62 186 C92 172 74 130 114 124 C158 118 140 76 182 64" stroke-dasharray="2 15"/><path d="M187 66 C186 50 188 36 187 22"/><path d="M188 23 C198 28 208 24 217 31 C209 38 198 36 188 43"/></svg></div>
+</div>
+<div class="route"><div class="rail"></div><div class="dot s1 people"></div><div class="dot s2 on"></div><div class="dot s3 people"></div><div class="dot s4"></div><div class="dot s5"></div><div class="dot s6 people"></div><div class="dot s7"></div><div class="dot s8 people"></div><p class="stn l1">Brief</p><p class="stn l2 on">Plan</p><p class="stn l3">Approve</p><p class="stn l4">Build</p><p class="stn l5">Test</p><p class="stn l6">Review</p><p class="stn l7">Nightly</p><p class="stn l8">Release</p></div>
+<aside>Engineers call this meta prompting. We do not write detailed instructions. The agent reads the brief, asks what it cannot work out, and writes its own step-by-step plan.</aside>
+</section>
+
+<section id="approve" data-transition="fade">
+<div class="body">
+<div class="copy"><h2 class="title">We approve the plan</h2><p class="say">A person reads it before anything is built.</p></div>
+<div class="art"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="A tick inside a circle"><path d="M126 30 C72 24 30 68 32 122 C34 176 78 212 126 208 C176 204 212 166 208 116 C205 74 174 40 134 35 C126 34 118 35 110 37"/><path d="M78 122 C90 134 100 148 108 162 C126 128 150 98 174 76"/></svg></div>
+</div>
+<div class="route"><div class="rail"></div><div class="dot s1 people"></div><div class="dot s2"></div><div class="dot s3 people on"></div><div class="dot s4"></div><div class="dot s5"></div><div class="dot s6 people"></div><div class="dot s7"></div><div class="dot s8 people"></div><p class="stn l1">Brief</p><p class="stn l2">Plan</p><p class="stn l3 on">Approve</p><p class="stn l4">Build</p><p class="stn l5">Test</p><p class="stn l6">Review</p><p class="stn l7">Nightly</p><p class="stn l8">Release</p></div>
+<aside>The first of three approvals. Fixing a misunderstanding in a plan takes minutes. Fixing it in finished work takes far longer.</aside>
+</section>
+
+<section id="build" data-transition="fade">
+<div class="body">
+<div class="copy"><h2 class="title">The agent builds</h2><p class="say">On iOS and on Android, side by side. Each follows the plan and writes the screen and its tests.</p></div>
+<div class="art"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="Three stacked blocks"><path d="M34 206 C34 188 35 170 34 154 C56 152 80 154 106 153 C107 170 105 188 107 205 C82 207 58 205 34 206 Z"/><path d="M120 205 C119 188 121 170 120 153 C144 151 168 154 196 152 C197 170 195 188 197 206 C170 207 144 204 120 205 Z"/><path d="M76 141 C75 124 77 108 76 90 C100 88 126 91 154 89 C155 106 153 124 155 141 C128 143 102 140 76 141 Z"/><path d="M115 70 C114 60 116 50 115 40"/><path d="M84 74 C80 66 76 58 71 51"/><path d="M146 74 C150 66 155 58 160 51"/></svg></div>
+</div>
+<div class="route"><div class="rail"></div><div class="dot s1 people"></div><div class="dot s2"></div><div class="dot s3 people"></div><div class="dot s4 on"></div><div class="dot s5"></div><div class="dot s6 people"></div><div class="dot s7"></div><div class="dot s8 people"></div><p class="stn l1">Brief</p><p class="stn l2">Plan</p><p class="stn l3">Approve</p><p class="stn l4 on">Build</p><p class="stn l5">Test</p><p class="stn l6">Review</p><p class="stn l7">Nightly</p><p class="stn l8">Release</p></div>
+<aside>The same brief goes to both platforms. An agent builds the iOS screen and another builds the Android screen, each reading the design from CX and the API from the solution on a page. Neither platform leads; they move together.</aside>
+</section>
+
+<section id="verify" data-transition="fade">
+<div class="body">
+<div class="copy"><h2 class="title">Everything is tested</h2><p class="say">Does it work? Does it look right? Can a customer finish? A fail goes straight back to build.</p></div>
+<div class="art"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="A laboratory flask"><path d="M86 34 C108 32 132 35 154 33"/><path d="M98 36 C99 58 97 78 98 96 C82 126 60 160 48 190 C43 204 51 213 66 212 C102 214 140 211 176 212 C191 212 198 203 193 189 C181 160 160 126 144 97 C145 78 143 58 144 36"/><path d="M70 160 C100 154 140 166 172 158"/><circle cx="102" cy="186" r="6" fill="#171A1C" stroke="none"/><circle cx="136" cy="182" r="4.5" fill="#171A1C" stroke="none"/></svg></div>
+</div>
+<div class="route"><div class="rail"></div><div class="dot s1 people"></div><div class="dot s2"></div><div class="dot s3 people"></div><div class="dot s4"></div><div class="dot s5 on"></div><div class="dot s6 people"></div><div class="dot s7"></div><div class="dot s8 people"></div><p class="stn l1">Brief</p><p class="stn l2">Plan</p><p class="stn l3">Approve</p><p class="stn l4">Build</p><p class="stn l5 on">Test</p><p class="stn l6">Review</p><p class="stn l7">Nightly</p><p class="stn l8">Release</p></div>
+<aside>The agent does not decide it is finished. The tests do. Unit tests check that it works. Screenshot tests compare each screen with the approved design. End-to-end tests use the app the way a customer would.</aside>
+</section>
+
+<section id="review" data-transition="fade">
+<div class="body">
+<div class="copy"><h2 class="title">We review the work</h2><p class="say">A second agent checks it against the brief. Then a person does.</p></div>
+<div class="art"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="An eye"><path d="M22 122 C54 78 94 62 122 62 C152 62 190 80 218 120 C190 164 150 180 120 180 C90 180 52 164 22 122 Z"/><path d="M122 92 C104 91 91 105 92 122 C93 139 105 151 121 150 C138 149 150 136 149 120 C148 105 137 94 124 92"/><circle cx="121" cy="121" r="11" fill="#171A1C" stroke="none"/></svg></div>
+</div>
+<div class="route"><div class="rail"></div><div class="dot s1 people"></div><div class="dot s2"></div><div class="dot s3 people"></div><div class="dot s4"></div><div class="dot s5"></div><div class="dot s6 people on"></div><div class="dot s7"></div><div class="dot s8 people"></div><p class="stn l1">Brief</p><p class="stn l2">Plan</p><p class="stn l3">Approve</p><p class="stn l4">Build</p><p class="stn l5">Test</p><p class="stn l6 on">Review</p><p class="stn l7">Nightly</p><p class="stn l8">Release</p></div>
+<aside>The second approval. The reviewing agent did not write the work, so it looks with fresh eyes. Nothing goes into the app without a person saying yes.</aside>
+</section>
+
+<section id="nightly" data-transition="fade">
+<div class="body">
+<div class="copy"><h2 class="title">Tested every night</h2><p class="say">The whole app, every screen. Problems come back to us as proposed fixes.</p></div>
+<div class="art"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="A crescent moon with two stars"><path d="M146 38 C100 42 66 80 68 128 C70 174 108 208 154 204 C172 202 188 196 200 184 C158 184 124 152 124 112 C124 82 132 56 146 38 Z"/><path d="M50 46 C51 54 49 62 50 70"/><path d="M38 58 C46 57 54 59 62 58"/><path d="M192 74 C193 80 191 86 192 92"/><path d="M183 83 C189 82 195 84 201 83"/></svg></div>
+</div>
+<div class="route"><div class="rail"></div><div class="dot s1 people"></div><div class="dot s2"></div><div class="dot s3 people"></div><div class="dot s4"></div><div class="dot s5"></div><div class="dot s6 people"></div><div class="dot s7 on"></div><div class="dot s8 people"></div><p class="stn l1">Brief</p><p class="stn l2">Plan</p><p class="stn l3">Approve</p><p class="stn l4">Build</p><p class="stn l5">Test</p><p class="stn l6">Review</p><p class="stn l7 on">Nightly</p><p class="stn l8">Release</p></div>
+<aside>Every night the full set of tests runs across the whole app. An agent sorts what failed and proposes fixes. Those fixes go through the same review as everything else.</aside>
+</section>
+
+<section id="release" data-transition="fade">
+<div class="body">
+<div class="copy"><h2 class="title">We release</h2><p class="say">A person gives the final yes, for iOS and Android together.</p></div>
+<div class="art"><svg class="draw" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#171A1C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="A paper plane"><path d="M26 120 C88 92 150 64 214 34 C194 92 174 150 152 208 C138 186 126 162 112 140 C84 134 54 128 26 120 Z"/><path d="M214 34 C180 70 146 104 112 140"/><path d="M112 140 C110 156 108 172 107 188 C114 180 122 172 131 165"/></svg></div>
+</div>
+<div class="route"><div class="rail"></div><div class="dot s1 people"></div><div class="dot s2"></div><div class="dot s3 people"></div><div class="dot s4"></div><div class="dot s5"></div><div class="dot s6 people"></div><div class="dot s7"></div><div class="dot s8 people on"></div><p class="stn l1">Brief</p><p class="stn l2">Plan</p><p class="stn l3">Approve</p><p class="stn l4">Build</p><p class="stn l5">Test</p><p class="stn l6">Review</p><p class="stn l7">Nightly</p><p class="stn l8 on">Release</p></div>
+<aside>The third and last approval. Agents never release on their own. The accounts page ships on both platforms.</aside>
+</section>
+
+<section id="close">
+<h2 class="title">Agents do the work.<br>People approve three times.</h2>
+<p class="say">Red rings are people. Black dots are the agent.</p>
+<div class="route mid"><div class="rail"></div><div class="dot s1 people"></div><div class="dot s2"></div><div class="dot s3 people"></div><div class="dot s4"></div><div class="dot s5"></div><div class="dot s6 people"></div><div class="dot s7"></div><div class="dot s8 people"></div><p class="stn l1">Brief</p><p class="stn l2">Plan</p><p class="stn l3">Approve</p><p class="stn l4">Build</p><p class="stn l5">Test</p><p class="stn l6">Review</p><p class="stn l7">Nightly</p><p class="stn l8">Release</p></div>
+<aside>If people remember one slide, it is this one. Eight stops. People write the brief and approve three times: the plan, the review and the release. Build and Test repeat on their own until every check passes.</aside>
+</section>
+
+<script>
+function fit(){var s=window.innerWidth/1920;document.body.style.transform='scale('+s+')';document.documentElement.style.height=(document.body.scrollHeight*s)+'px';}
+if(!window.matchMedia('print').matches){window.addEventListener('resize',fit);fit();}
+</script>
+</body>
+</html>
